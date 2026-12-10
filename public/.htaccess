@@ -1,0 +1,13 @@
+# Apache/cPanel: custom 404 and permanent redirects from the previous PHP site.
+ErrorDocument 404 /404.html
+
+RedirectMatch 301 ^/index\.php$ /en/
+RedirectMatch 301 ^/aboutus\.php$ /en/about/
+RedirectMatch 301 ^/organisationchart\.php$ /en/about/
+RedirectMatch 301 ^/services\.php$ /en/facilities-management/
+RedirectMatch 301 ^/mepservices\.php$ /en/facilities-management/
+RedirectMatch 301 ^/realestate\.php$ /en/real-estate/
+RedirectMatch 301 ^/fandbservices\.php$ /en/food-beverage/
+RedirectMatch 301 ^/projects\.php$ /en/projects/
+RedirectMatch 301 ^/gallery\.php$ /en/projects/
+RedirectMatch 301 ^/contactus\.php$ /en/contact/
