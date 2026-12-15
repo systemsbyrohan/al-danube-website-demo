@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import { getDictionary, hasLocale, locales } from "@/content";
+import Watermark from "@/components/Watermark";
 import "../globals.css";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -32,7 +33,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!hasLocale(lang)) notFound();
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${manrope.variable} ${plexArabic.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Watermark />
+      </body>
     </html>
   );
 }

@@ -59,7 +59,7 @@ export default function Header({ lang, dict }: Props) {
           <Link
             key={l.href}
             href={l.href}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
               l.active ? "bg-white text-navy" : "text-white/85 hover:bg-white/10 hover:text-white"
             }`}
           >
@@ -69,7 +69,7 @@ export default function Header({ lang, dict }: Props) {
         <div className="group">
           <button
             type="button"
-            className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white group-hover:bg-white/10 group-hover:text-white"
+            className="flex items-center gap-1 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white group-hover:bg-white/10 group-hover:text-white"
             aria-haspopup="true"
           >
             {dict.nav.divisions}
@@ -138,7 +138,7 @@ export default function Header({ lang, dict }: Props) {
           <Link
             key={l.href}
             href={l.href}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${
               pathname === l.href ? "bg-white text-navy" : "text-white/85 hover:bg-white/10 hover:text-white"
             }`}
           >
@@ -160,9 +160,9 @@ export default function Header({ lang, dict }: Props) {
         </Link>
         <Link
           href={`${home}/contact`}
-          className="hidden items-center gap-1.5 sm:flex"
+          className="hidden items-center gap-1.5 xl:flex"
         >
-          <span className="rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink">{dict.nav.cta}</span>
+          <span className="whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-ink">{dict.nav.cta}</span>
           <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink rtl:-scale-x-100">
             <Icon name="arrow" className="h-4 w-4" />
           </span>

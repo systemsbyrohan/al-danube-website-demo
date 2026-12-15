@@ -45,6 +45,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
         </div>
         <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/45 md:flex-row md:items-center md:justify-between">
           <p>© {new Date().getFullYear()} {dict.company.legal}. {f.rights}</p>
+          <p dir="ltr">Designer: Systemsbyrohan</p>
           <div className="flex gap-5">
             <Link href={`${home}/privacy-policy`} className="hover:text-white">{f.privacy}</Link>
             <Link href={`${home}/terms`} className="hover:text-white">{f.terms}</Link>
