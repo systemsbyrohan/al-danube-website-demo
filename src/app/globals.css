@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Al Danube design tokens — colours taken from the company logo (DTTS mark) */
+@theme {
+  --color-brand: #005a9e;          /* logo blue */
+  --color-brand-600: #004c86;
+  --color-brand-50: #e8f1f9;
+  --color-navy: #0a2540;           /* deep shade of the logo blue for dark sections */
+  --color-navy-900: #061a2e;
+  --color-sky: #a8cbe8;            /* light tint of the logo blue, for accents on dark sections */
+  --color-sand: #f4f3ef;           /* warm off-white page background */
+  --color-ink: #1b2733;
+  --color-muted: #6b7682;
+
+  --font-sans: var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Arabic reads better with a touch more line height and no negative tracking */
+html[lang="ar"] .tracking-tight,
+html[lang="ar"] .tracking-tighter {
+  letter-spacing: 0;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3 {
+  line-height: 1.35;
+}
+
+.glass {
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-dark {
+  background: rgb(6 26 46 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Logo shown white on dark/photo backgrounds */
+.logo-white {
+  filter: brightness(0) invert(1);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.18s; }
+.rise-3 { animation-delay: 0.28s; }
+.rise-4 { animation-delay: 0.4s; }
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in {
+  animation: fade 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .fade-in { animation: none; }
+}
