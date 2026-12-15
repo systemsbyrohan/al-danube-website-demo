@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   build:
+    # Runs only in repositories with GitHub Pages switched on.
+    if: github.event.repository.has_pages
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
