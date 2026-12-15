@@ -18,7 +18,7 @@ type Props = {
 
 export default function PageHero({ lang, dict, image, word, title, intro, crumb, cta, compact }: Props) {
   return (
-    <section className="p-2 md:p-3">
+    <section className="relative z-30 p-2 md:p-3">
       <div className="relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-navy">
         <Image src={image} alt="" fill priority quality={80} sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/70 via-navy/35 to-navy/85" />

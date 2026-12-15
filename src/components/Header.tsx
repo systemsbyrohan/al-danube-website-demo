@@ -13,6 +13,14 @@ type Props = { lang: Locale; dict: Dict };
 export default function Header({ lang, dict }: Props) {
   const pathname = usePathname() ?? `/${lang}`;
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   const other = lang === "en" ? "ar" : "en";
   const switchHref = pathname.replace(/^\/(en|ar)(?=\/|$)/, `/${other}`) || `/${other}`;
   const home = `/${lang}`;
@@ -30,7 +38,17 @@ export default function Header({ lang, dict }: Props) {
   ];
 
   return (
-    <header className="relative z-40 flex items-center justify-between gap-2 px-4 sm:gap-4 sm:px-5 pt-5 md:px-8 md:pt-6">
+    <>
+    {/* Holds the header's place in the banner; the header itself stays fixed at the top while scrolling */}
+    <div aria-hidden="true" className="h-[60px] md:h-[64px]" />
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-2 pt-2 md:px-3 md:pt-3">
+      <div
+        className={`pointer-events-auto relative flex items-center justify-between gap-2 rounded-[1.75rem] transition-all duration-300 sm:gap-4 ${
+          scrolled
+            ? "bg-navy-900/85 px-3 py-2.5 shadow-lg shadow-navy/25 backdrop-blur-xl sm:px-4 md:px-5"
+            : "px-2 pt-3 sm:px-3 md:px-5"
+        }`}
+      >
       <Link href={home} aria-label={dict.company.legal} className="shrink-0">
         <Logo compact className="sm:hidden" />
         <Logo className="hidden sm:flex" />
@@ -160,8 +178,10 @@ export default function Header({ lang, dict }: Props) {
         </button>
       </div>
 
+      </div>
+
       {open && (
-        <div className="fade-in fixed inset-0 z-50 flex flex-col bg-navy-900/97 p-6 text-white lg:hidden" role="dialog" aria-modal="true">
+        <div className="fade-in pointer-events-auto fixed inset-0 z-50 flex flex-col bg-navy-900 p-6 text-white lg:hidden" role="dialog" aria-modal="true">
           <div className="flex items-center justify-between">
             <Logo compact />
             <button
@@ -202,5 +222,6 @@ export default function Header({ lang, dict }: Props) {
         </div>
       )}
     </header>
+    </>
   );
 }

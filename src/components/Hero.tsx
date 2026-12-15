@@ -9,7 +9,7 @@ import { divisionHref, externalProps, type Dict, type DivisionSlug, type Locale 
 export default function Hero({ lang, dict }: { lang: Locale; dict: Dict }) {
   const h = dict.hero;
   return (
-    <section className="p-2 md:p-3">
+    <section className="relative z-30 p-2 md:p-3">
       <div className="relative isolate overflow-hidden rounded-[var(--radius-panel)] bg-navy">
         <Image src="/images/hero.jpg" alt="" fill priority quality={80} sizes="100vw" className="-z-10 object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/60 via-navy/20 to-navy/90" />
