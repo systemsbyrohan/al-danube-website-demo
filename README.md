@@ -12,10 +12,16 @@ Bilingual (English / Arabic, right-to-left) corporate website sample for Al Danu
 ```bash
 npm install
 npm run build
-npx next start -p 3100
+python3 -m http.server 3100 --directory out
 ```
 
-Open http://localhost:3100 (you are redirected to `/en`, or to `/ar` if your browser prefers Arabic).
+Open http://localhost:3100 (you are sent to `/en/`, or to `/ar/` if your browser prefers Arabic).
+
+The build writes plain static files to `out/`, so the site can be hosted on GitHub Pages, Cloudflare Pages, cPanel or any CDN. To host it in a sub-folder, set `BASE_PATH` before building, for example `BASE_PATH=/al-danube-website-demo npm run build`.
+
+## GitHub Pages
+
+`.github/workflows/pages.yml` builds and publishes the site on every push to `main`. In the repository settings, Pages must use "GitHub Actions" as its source.
 
 ## Where things live
 
