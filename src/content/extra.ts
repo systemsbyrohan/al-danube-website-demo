@@ -5,14 +5,14 @@ const en = {
   about: {
     word: "ABOUT US",
     title: "About Al Danube",
-    intro: "A Muscat-based company, established in 2004, working across Facilities Management, Real Estate and Food & Beverage.",
+    intro: "A Muscat-based company, established in 2004, working across Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage.",
     crumb: "About",
     overviewPill: "Company overview",
-    overviewLead: "Established in 2004, Al Danube Trading & Technical Services LLC works in three distinct areas.",
+    overviewLead: "Established in 2004, Al Danube Trading & Technical Services LLC works in five areas.",
     overviewRest:
-      " Facilities Management, Real Estate and Food & Beverage each serve their own customers, while sharing one management team and one way of working: tailored, cost-competitive solutions and long-term relationships.",
+      " Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage each serve their own customers, while sharing one management team and one way of working: tailored, cost-competitive solutions and long-term relationships.",
     storyPill: "What we do today",
-    storyTitle: "One company, three businesses",
+    storyTitle: "One company, five businesses",
     story: [
       {
         label: "2004",
@@ -23,6 +23,16 @@ const en = {
         label: "FM",
         title: "Facilities Management",
         body: "Electrical, mechanical, plumbing and HVAC maintenance, including annual maintenance contracts for villas and apartments at Al Mouj Muscat.",
+      },
+      {
+        label: "FIX",
+        title: "Mr. Fix",
+        body: "On-call repairs and handyman services for homes and offices.",
+      },
+      {
+        label: "TECH",
+        title: "Danube Tech",
+        body: "Al Danube Technology: smart home and smart office systems, from automation to security.",
       },
       {
         label: "RE",
@@ -36,7 +46,10 @@ const en = {
       },
     ],
     peoplePill: "Leadership",
-    peopleTitle: "The people behind Al Danube",
+    peopleTitle: "Owner and management",
+    ownerName: "Owner's name",
+    ownerRole: "Owner and Managing Director",
+    ownerBio: "A short introduction to the owner, their background and their role in building Al Danube since 2004 will appear here.",
     peopleBody:
       "Al Danube is run by a professional management team and a motivated workforce. Leadership profiles and the organisation chart will be published here once approved by the company.",
     peopleNote: "Profiles pending approval",
@@ -124,14 +137,14 @@ const ar: typeof en = {
   about: {
     word: "من نحن",
     title: "عن الدانوب",
-    intro: "شركة مقرها مسقط تأسست عام 2004، تعمل في إدارة المرافق والعقارات والأغذية والمشروبات.",
+    intro: "شركة مقرها مسقط تأسست عام 2004، تعمل في إدارة المرافق ومستر فكس والدانوب تك والعقارات والأغذية والمشروبات.",
     crumb: "من نحن",
     overviewPill: "نظرة عامة",
-    overviewLead: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م عام 2004، وتعمل في ثلاثة مجالات متميزة.",
+    overviewLead: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م عام 2004، وتعمل في خمسة مجالات.",
     overviewRest:
-      " يخدم كل من قطاع إدارة المرافق والعقارات والأغذية والمشروبات عملاءه، مع فريق إداري واحد وأسلوب عمل واحد: حلول مخصّصة بتكلفة تنافسية وعلاقات طويلة الأمد.",
+      " يخدم كل من قطاع إدارة المرافق ومستر فكس والدانوب تك والعقارات والأغذية والمشروبات عملاءه، مع فريق إداري واحد وأسلوب عمل واحد: حلول مخصّصة بتكلفة تنافسية وعلاقات طويلة الأمد.",
     storyPill: "ما نقوم به اليوم",
-    storyTitle: "شركة واحدة، ثلاثة أعمال",
+    storyTitle: "شركة واحدة، خمسة أعمال",
     story: [
       { label: "2004", title: "التأسيس في مسقط", body: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م في سلطنة عُمان." },
       {
@@ -139,6 +152,8 @@ const ar: typeof en = {
         title: "إدارة المرافق",
         body: "صيانة الأنظمة الكهربائية والميكانيكية والسباكة والتكييف، بما في ذلك عقود الصيانة السنوية للفلل والشقق في الموج مسقط.",
       },
+      { label: "FIX", title: "مستر فكس", body: "خدمات إصلاح وصيانة منزلية عند الطلب للمنازل والمكاتب." },
+      { label: "TECH", title: "الدانوب تك", body: "تقنية الدانوب: أنظمة المنزل والمكتب الذكي، من الأتمتة إلى الأمن." },
       { label: "RE", title: "العقارات", body: "وساطة عقارية مستندة إلى معرفة السوق المحلي وقوانينه وأنظمته." },
       {
         label: "F&B",
@@ -147,7 +162,10 @@ const ar: typeof en = {
       },
     ],
     peoplePill: "القيادة",
-    peopleTitle: "الفريق وراء الدانوب",
+    peopleTitle: "المالك والإدارة",
+    ownerName: "اسم المالك",
+    ownerRole: "المالك والمدير العام",
+    ownerBio: "ستظهر هنا نبذة قصيرة عن المالك وخبرته ودوره في بناء الدانوب منذ عام 2004.",
     peopleBody: "يدير الدانوب فريق إداري محترف وكوادر متحمسة. ستُنشر نبذات القيادة والهيكل التنظيمي هنا بعد اعتمادها من الشركة.",
     peopleNote: "بانتظار الاعتماد",
   },

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import Divisions from "@/components/Divisions";
+import OtherDivisions from "@/components/OtherDivisions";
 import Expertise from "@/components/Expertise";
 import Direction from "@/components/Direction";
 import Enquiry from "@/components/Enquiry";
@@ -15,9 +15,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   return (
     <main>
       <Hero lang={lang} dict={dict} />
-      <About dict={dict} />
-      <Divisions lang={lang} dict={dict} />
       <Expertise lang={lang} dict={dict} />
+      <OtherDivisions lang={lang} dict={dict} />
+      <About dict={dict} />
       <Direction dict={dict} />
       <Enquiry dict={dict} />
       <Footer lang={lang} dict={dict} />

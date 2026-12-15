@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Icon from "./Icon";
 import { Pill } from "./ui";
-import type { Dict, Locale } from "@/content";
+import { divisionHref, externalProps, type Dict, type Locale } from "@/content";
 
 export default function Divisions({ lang, dict }: { lang: Locale; dict: Dict }) {
   const d = dict.divisions;
@@ -86,7 +86,8 @@ export default function Divisions({ lang, dict }: { lang: Locale; dict: Dict }) 
                   ))}
                 </div>
                 <Link
-                  href={`/${lang}/${item.slug}`}
+                  href={divisionHref(lang, item)}
+                  {...externalProps(item)}
                   className="group mt-6 inline-flex items-center gap-2 rounded-full border border-white/30 py-1.5 pe-1.5 ps-5 text-sm font-semibold transition-colors hover:bg-white hover:text-navy"
                 >
                   {d.explore}

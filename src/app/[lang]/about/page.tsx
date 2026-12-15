@@ -79,8 +79,21 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
             <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.peopleTitle}</h2>
           </div>
           <div>
-            <p className="text-lg leading-relaxed text-muted">{a.peopleBody}</p>
-            <p className="mt-6 inline-block rounded-full border border-ink/15 px-4 py-2 text-xs font-medium text-ink/70">
+            <div className="grid gap-6 rounded-3xl bg-white p-6 sm:grid-cols-[9rem_1fr] md:p-8">
+              <div className="grid aspect-square w-36 place-items-center rounded-2xl bg-sand text-ink/25">
+                <svg viewBox="0 0 24 24" className="h-16 w-16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+                </svg>
+              </div>
+              <div>
+                <p className="text-2xl font-medium text-ink">{a.ownerName}</p>
+                <p className="mt-1 text-sm font-medium text-brand">{a.ownerRole}</p>
+                <p className="mt-4 leading-relaxed text-muted">{a.ownerBio}</p>
+              </div>
+            </div>
+            <p className="mt-6 text-muted">{a.peopleBody}</p>
+            <p className="mt-4 inline-block rounded-full border border-dashed border-ink/25 px-4 py-2 text-xs font-medium text-ink/70">
               {a.peopleNote}
             </p>
           </div>

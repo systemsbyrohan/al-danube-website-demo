@@ -7,7 +7,7 @@ import Icon from "@/components/Icon";
 import Enquiry from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import { ArrowLink, Pill } from "@/components/ui";
-import { divisionSlugs, getDictionary, hasLocale, isDivision, locales } from "@/content";
+import { divisionHref, externalProps, divisionSlugs, getDictionary, hasLocale, isDivision, locales } from "@/content";
 
 export function generateStaticParams() {
   return locales.flatMap((lang) => divisionSlugs.map((division) => ({ lang, division })));
@@ -157,7 +157,7 @@ export default async function DivisionPage({ params }: PageProps<"/[lang]/[divis
         <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-muted">{t.other}</h2>
         <div className="mt-5 grid gap-3 md:grid-cols-2">
           {others.map((o) => (
-            <Link key={o.slug} href={`/${lang}/${o.slug}`} className="group relative flex min-h-[220px] items-end overflow-hidden rounded-3xl p-6">
+            <Link key={o.slug} href={divisionHref(lang, o)} {...externalProps(o)} className="group relative flex min-h-[220px] items-end overflow-hidden rounded-3xl p-6">
               <Image src={o.image} alt="" fill sizes="(min-width:768px) 45vw, 100vw" className="-z-10 object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/90 to-navy/10" />
               <div className="flex w-full items-end justify-between gap-4 text-white">

@@ -6,7 +6,7 @@ import type { Dict, Locale } from "@/content";
 export default function Expertise({ lang, dict }: { lang: Locale; dict: Dict }) {
   const e = dict.expertise;
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+    <section id="facilities" className="mx-auto max-w-7xl scroll-mt-6 px-5 py-20 md:px-8 md:py-28">
       <div className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
         <div className="grid min-h-[380px] gap-3 sm:min-h-[480px] sm:grid-cols-[0.42fr_1fr]">
           <div className="hidden grid-rows-3 gap-3 sm:grid">
@@ -41,9 +41,32 @@ export default function Expertise({ lang, dict }: { lang: Locale; dict: Dict }) 
               </div>
             ))}
           </div>
-          <ArrowLink href={`/${lang}/facilities-management`} variant="brand" className="mt-8">
-            {e.cta}
-          </ArrowLink>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <ArrowLink href={`/${lang}/facilities-management`} variant="brand">
+              {e.cta}
+            </ArrowLink>
+            <a
+              href="#contact"
+              className="rounded-full border border-ink/20 px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-ink/50"
+            >
+              {e.quote}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 grid overflow-hidden rounded-3xl bg-navy-900 text-white md:grid-cols-[1.2fr_1fr]">
+        <div className="p-8 md:p-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky">{e.amcPill}</p>
+          <h3 className="mt-4 text-3xl font-medium tracking-tight md:text-4xl">{dict.hero.feature.title}</h3>
+          <p className="mt-4 max-w-lg text-white/65">{dict.hero.feature.body}</p>
+          <a href="#contact" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-sky">
+            {e.quote}
+            <Icon name="arrowSide" className="h-4 w-4 rtl:-scale-x-100" />
+          </a>
+        </div>
+        <div className="relative min-h-[260px]">
+          <Image src="/images/fm-team.jpg" alt="" fill sizes="(min-width:768px) 40vw, 100vw" className="object-cover" />
         </div>
       </div>
     </section>

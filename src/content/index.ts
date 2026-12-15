@@ -16,3 +16,7 @@ export type { Dict, DivisionSlug };
 import { extra, type Extra } from "./extra";
 export const getExtra = (locale: Locale): Extra => extra[locale];
 export type { Extra };
+
+/** Where a division links to: its own website if it has one, otherwise its page here. */
+export const divisionHref = (lang: Locale, d: { slug: string; site?: string }) => d.site || `/${lang}/${d.slug}`;
+export const externalProps = (d: { site?: string }) => (d.site ? { target: "_blank", rel: "noopener" } : {});

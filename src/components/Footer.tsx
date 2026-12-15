@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import Icon from "./Icon";
-import type { Dict, Locale } from "@/content";
+import Logo from "./Logo";
+import { divisionHref, externalProps, type Dict, type Locale } from "@/content";
 
 export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
   const f = dict.footer;
@@ -12,7 +12,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
       <div className="rounded-[var(--radius-panel)] bg-navy-900 px-6 pb-8 pt-14 text-white md:px-10">
         <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
           <div>
-            <Image src="/images/logo.png" alt={dict.company.legal} width={495} height={60} className="logo-white h-9 w-auto" />
+            <Logo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">{f.about}</p>
           </div>
           <div>
@@ -29,7 +29,7 @@ export default function Footer({ lang, dict }: { lang: Locale; dict: Dict }) {
             <ul className="mt-4 space-y-2.5 text-sm text-white/80">
               {dict.divisions.items.map((d) => (
                 <li key={d.slug}>
-                  <Link href={`${home}/${d.slug}`} className="hover:text-sky">{d.name}</Link>
+                  <Link href={divisionHref(lang, d)} {...externalProps(d)} className="hover:text-sky">{d.name}</Link>
                 </li>
               ))}
             </ul>

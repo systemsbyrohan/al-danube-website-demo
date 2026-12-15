@@ -21,6 +21,8 @@ export default function Enquiry({
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [type, setType] = useState(preset);
+  const [subtype, setSubtype] = useState("");
+  const subs = f.subtypes[type];
 
   function onSubmit(ev: React.FormEvent<HTMLFormElement>) {
     ev.preventDefault();
@@ -122,7 +124,10 @@ export default function Enquiry({
                           name="type"
                           value={value}
                           checked={type === value}
-                          onChange={() => setType(value)}
+                          onChange={() => {
+                            setType(value);
+                            setSubtype("");
+                          }}
                           className="sr-only"
                         />
                         {text}
@@ -130,6 +135,32 @@ export default function Enquiry({
                     ))}
                   </div>
                 </fieldset>
+
+                {subs && (
+                  <fieldset key={type} className="fade-in mt-4">
+                    <legend className={label}>{f.subtypeLabel}</legend>
+                    <div className="flex flex-wrap gap-2">
+                      {Object.entries(subs).map(([value, text]) => (
+                        <label
+                          key={value}
+                          className={`cursor-pointer rounded-full border px-3.5 py-2 text-xs font-medium transition-colors ${
+                            subtype === value ? "border-brand bg-brand text-white" : "border-ink/15 text-ink/75 hover:border-ink/40"
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="subtype"
+                            value={value}
+                            checked={subtype === value}
+                            onChange={() => setSubtype(value)}
+                            className="sr-only"
+                          />
+                          {text}
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
 
                 <div className="mt-5 space-y-4">
                   <div>

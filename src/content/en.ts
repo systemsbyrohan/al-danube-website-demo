@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: "Al Danube Trading & Technical Services LLC | Muscat, Oman",
     description:
-      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Real Estate Services and Food & Beverage.",
+      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage.",
   },
   company: {
     name: "Al Danube",
@@ -28,11 +28,12 @@ const en = {
     tag: "Muscat, Sultanate of Oman · Since 2004",
     title: "Diverse Expertise.\nOne Trusted Partner.",
     intro:
-      "One Omani company with three distinct businesses: Facilities Management, Real Estate Services and Food & Beverage.",
-    primary: "Explore our divisions",
+      "One Omani company with five businesses, led by Facilities Management: home repairs with Mr. Fix, smart home technology with Danube Tech, Real Estate, and Food & Beverage.",
+    primary: "Facilities Management",
+    bannerLabel: "Our divisions and services",
     secondary: "Talk to us",
     stat1: { value: "2004", label: "Established in Muscat" },
-    stat2: { value: "3", label: "Business divisions" },
+    stat2: { value: "5", label: "Business divisions" },
     feature: {
       title: "Annual maintenance for villas and apartments",
       body: "Our Facilities Management team carries out yearly maintenance contracts at Al Mouj Muscat and other properties across Muscat.",
@@ -41,8 +42,8 @@ const en = {
   },
   about: {
     pill: "Who we are",
-    lead: "Al Danube brings together three distinct businesses under one Omani company.",
-    rest: " Facilities Management, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
+    lead: "Al Danube brings together five businesses under one Omani company.",
+    rest: " Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
     button: "Our direction",
     note: "Operating in Oman and the UAE",
     cards: [
@@ -70,9 +71,12 @@ const en = {
   },
   divisions: {
     pill: "Our divisions",
-    title: "Three divisions.\nOne parent company.",
-    body: "Each division has its own specialists, services and customers. All three share the same standards and the same Al Danube name.",
+    title: "Five divisions.\nOne parent company.",
+    body: "Each division has its own specialists, services and customers. All five share the same standards and the same Al Danube name.",
     explore: "Explore division",
+    otherPill: "More from Al Danube",
+    otherTitle: "Our other divisions",
+    otherBody: "Facilities Management is at the heart of Al Danube. Our other divisions serve their own customers under the same name.",
     prev: "Previous division",
     next: "Next division",
     items: [
@@ -83,6 +87,25 @@ const en = {
         tags: ["Electrical", "Mechanical", "Plumbing", "HVAC"],
         body: "Planned and responsive maintenance that keeps villas, apartments and buildings working, including annual maintenance contracts.",
         image: "/images/fm-panel.jpg",
+        site: "",
+      },
+      {
+        slug: "mr-fix",
+        name: "Mr. Fix",
+        short: "Home repairs on call",
+        tags: ["Repairs", "Handyman", "Painting", "Fit-out"],
+        body: "Quick, reliable fixes for homes and offices: small repairs, installations, painting and touch-ups, handled by our own technicians.",
+        image: "/images/mf-drill.jpg",
+        site: "",
+      },
+      {
+        slug: "danube-tech",
+        name: "Danube Tech",
+        short: "Smart home technology",
+        tags: ["Automation", "Smart lighting", "CCTV", "Smart locks"],
+        body: "Al Danube Technology brings homes and offices online: home automation, smart lighting, security cameras, smart locks and networks.",
+        image: "/images/dt-phone.jpg",
+        site: "",
       },
       {
         slug: "real-estate",
@@ -91,6 +114,7 @@ const en = {
         tags: ["Brokerage", "Local market", "Tailored solutions"],
         body: "Real estate brokerage for clients who value long-term worth, informed by our knowledge of the local market, its laws and regulations.",
         image: "/images/re-villa.jpg",
+        site: "",
       },
       {
         slug: "food-beverage",
@@ -99,6 +123,7 @@ const en = {
         tags: ["Lebanese", "Arabic", "Mediterranean"],
         body: "Our F&B division runs the On The Wood restaurants in Oman and in Ajman, UAE, serving Lebanese, Arabic and Mediterranean food.",
         image: "/images/fb-grill.jpg",
+        site: "",
       },
     ],
   },
@@ -107,6 +132,8 @@ const en = {
     title: "Keeping buildings running, system by system.",
     body: "Our technicians inspect, maintain and repair the systems that homes and buildings depend on every day.",
     cta: "View Facilities Management",
+    quote: "Request a maintenance quote",
+    amcPill: "Annual maintenance contracts",
     items: [
       { icon: "bolt", title: "Electrical", body: "Lighting circuits, sockets, fittings and circuit breakers." },
       { icon: "gear", title: "Mechanical", body: "Pumps and mechanical equipment kept in working order." },
@@ -149,10 +176,20 @@ const en = {
       type: "Enquiry about",
       types: {
         "facilities-management": "Facilities Management",
+        "mr-fix": "Mr. Fix",
+        "danube-tech": "Danube Tech",
         "real-estate": "Real Estate",
         "food-beverage": "Food & Beverage",
         general: "General enquiry",
       },
+      subtypeLabel: "What do you need?",
+      subtypes: {
+        "facilities-management": { amc: "Annual maintenance contract", repair: "One-off repair", quote: "Quotation" },
+        "real-estate": { rent: "Rent", buy: "Buy", sell: "Sell", lease: "Lease out my property" },
+        "mr-fix": { repair: "Repair", install: "Installation", paint: "Painting" },
+        "danube-tech": { automation: "Home automation", cctv: "CCTV and security", locks: "Smart locks", network: "Wi-Fi and network" },
+        "food-beverage": { booking: "Table booking", events: "Events and catering", partnership: "Partnership" },
+      } as Record<string, Record<string, string>>,
       message: "Your message",
       consent: "I agree that Al Danube may use these details to reply to my enquiry.",
       submit: "Send enquiry",
@@ -167,7 +204,7 @@ const en = {
   },
   footer: {
     about:
-      "A Muscat-based company working across Facilities Management, Real Estate Services and Food & Beverage since 2004.",
+      "A Muscat-based company working across Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage since 2004.",
     company: "Company",
     divisions: "Divisions",
     contact: "Contact",
@@ -235,6 +272,56 @@ const en = {
         gallery: ["/images/fm-plumbing.jpg", "/images/fm-hvac.jpg"],
       },
       enquiry: "facilities-management",
+    },
+    "mr-fix": {
+      title: "Mr. Fix",
+      word: "MR. FIX",
+      intro: "On-call repairs and handyman services for homes and offices across Muscat.",
+      hero: "/images/mf-ladder.jpg",
+      overviewLead: "Small jobs, done properly.",
+      overviewRest:
+        " Mr. Fix is Al Danube's repair service for the everyday problems in a home or office, from a dripping tap to a door that will not close.",
+      overviewImage: "/images/mf-drill.jpg",
+      servicesTitle: "What Mr. Fix can do",
+      services: [
+        { icon: "wrench", title: "General repairs", points: ["Doors, locks, hinges and handles", "Furniture assembly and fixing"] },
+        { icon: "drop", title: "Plumbing fixes", points: ["Leaking taps and pipes", "Blocked drains and toilets"] },
+        { icon: "bolt", title: "Electrical fixes", points: ["Lights, switches and sockets", "Fans and small appliances"] },
+        { icon: "spark", title: "Painting and touch-ups", points: ["Wall painting and patching", "Before and after moving in"] },
+      ],
+      highlight: {
+        pill: "How it works",
+        title: "Call, book, fixed",
+        body: "Tell us what needs fixing, choose a time that suits you, and a Mr. Fix technician comes to you. Service details and prices are being finalised.",
+        image: "/images/mf-tools.jpg",
+        gallery: ["/images/mf-paint.jpg", "/images/fm-plumbing.jpg"],
+      },
+      enquiry: "mr-fix",
+    },
+    "danube-tech": {
+      title: "Danube Tech",
+      word: "DANUBE TECH",
+      intro: "Al Danube Technology: smart home and smart office systems, designed, installed and supported.",
+      hero: "/images/dt-house.jpg",
+      overviewLead: "A home that looks after itself.",
+      overviewRest:
+        " Danube Tech designs and installs smart systems for villas, apartments and offices, so lighting, security and climate can be controlled from one app.",
+      overviewImage: "/images/dt-switch.jpg",
+      servicesTitle: "What we install",
+      services: [
+        { icon: "spark", title: "Home automation", points: ["Lighting, curtains and climate in one app", "Scenes and schedules"] },
+        { icon: "key", title: "Smart locks and access", points: ["Keyless entry for homes and offices", "Video door phones"] },
+        { icon: "star", title: "CCTV and security", points: ["Indoor and outdoor cameras", "Remote viewing on your phone"] },
+        { icon: "globe", title: "Networks and Wi-Fi", points: ["Whole-home Wi-Fi coverage", "Structured cabling"] },
+      ],
+      highlight: {
+        pill: "From design to support",
+        title: "One team from start to finish",
+        body: "We survey the property, recommend the right system, install it and stay on hand for support. Brands and packages will be confirmed by the Danube Tech team.",
+        image: "/images/dt-phone.jpg",
+        gallery: ["/images/dt-cctv.jpg", "/images/dt-switch.jpg"],
+      },
+      enquiry: "danube-tech",
     },
     "real-estate": {
       title: "Real Estate",
