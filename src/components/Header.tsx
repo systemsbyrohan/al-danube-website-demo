@@ -76,12 +76,12 @@ export default function Header({ lang, dict }: Props) {
             <Icon name="chevron" className="h-4 w-4 transition-transform group-hover:rotate-180" />
           </button>
           <div className="invisible absolute inset-x-0 top-full z-50 flex justify-center px-8 pt-3 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-            <div className="grid w-full max-w-6xl translate-y-1 grid-cols-6 gap-5 rounded-3xl bg-white p-5 shadow-2xl shadow-navy/30 transition-transform duration-200 group-hover:translate-y-0">
+            <div className="grid w-full max-w-5xl translate-y-1 grid-cols-5 gap-5 rounded-3xl bg-white p-5 shadow-2xl shadow-navy/30 transition-transform duration-200 group-hover:translate-y-0">
               {dict.divisions.items.map((d) => {
                 const page = dict.pages[d.slug as DivisionSlug];
                 const base = `${home}/${d.slug}`;
                 const main = divisionHref(lang, d);
-                const subs = [
+                const subs = d.site ? [] : [
                   ...page.services.map((sv) => ({ label: sv.title, href: `${base}#services` })),
                   { label: page.highlight.pill, href: `${base}#highlight` },
                 ];

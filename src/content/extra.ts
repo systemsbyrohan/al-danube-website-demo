@@ -5,14 +5,14 @@ const en = {
   about: {
     word: "ABOUT US",
     title: "About Al Danube",
-    intro: "A Muscat-based company, established in 2004, working across Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage.",
+    intro: "A Muscat-based company, established in 2004, working across Facilities Management, Smart Home, Real Estate and Food & Beverage.",
     crumb: "About",
     overviewPill: "Company overview",
-    overviewLead: "Established in 2004, Al Danube Trading & Technical Services LLC works in five areas.",
+    overviewLead: "Established in 2004, Al Danube Trading & Technical Services LLC works in four divisions.",
     overviewRest:
-      " Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage each serve their own customers, while sharing one management team and one way of working: tailored, cost-competitive solutions and long-term relationships.",
+      " Facilities Management, Smart Home, Real Estate and Food & Beverage each serve their own customers, while sharing one management team and one way of working: tailored, cost-competitive solutions and long-term relationships.",
     storyPill: "What we do today",
-    storyTitle: "One company, five businesses",
+    storyTitle: "One company, four divisions",
     story: [
       {
         label: "2004",
@@ -23,11 +23,6 @@ const en = {
         label: "FM",
         title: "Facilities Management",
         body: "Electrical, mechanical, plumbing and HVAC maintenance, including annual maintenance contracts for villas and apartments at Al Mouj Muscat.",
-      },
-      {
-        label: "FIX",
-        title: "Mr. Fix",
-        body: "On-call repairs and handyman services for homes and offices.",
       },
       {
         label: "HOME",
@@ -180,14 +175,14 @@ const ar: typeof en = {
   about: {
     word: "من نحن",
     title: "عن الدانوب",
-    intro: "شركة مقرها مسقط تأسست عام 2004، تعمل في إدارة المرافق ومستر فكس والمنزل الذكي والعقارات والأغذية والمشروبات.",
+    intro: "شركة مقرها مسقط تأسست عام 2004، تعمل في إدارة المرافق والمنزل الذكي والعقارات والأغذية والمشروبات.",
     crumb: "من نحن",
     overviewPill: "نظرة عامة",
-    overviewLead: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م عام 2004، وتعمل في خمسة مجالات.",
+    overviewLead: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م عام 2004، وتعمل في أربعة قطاعات.",
     overviewRest:
-      " يخدم كل من قطاع إدارة المرافق ومستر فكس والمنزل الذكي والعقارات والأغذية والمشروبات عملاءه، مع فريق إداري واحد وأسلوب عمل واحد: حلول مخصّصة بتكلفة تنافسية وعلاقات طويلة الأمد.",
+      " يخدم كل من قطاع إدارة المرافق والمنزل الذكي والعقارات والأغذية والمشروبات عملاءه، مع فريق إداري واحد وأسلوب عمل واحد: حلول مخصّصة بتكلفة تنافسية وعلاقات طويلة الأمد.",
     storyPill: "ما نقوم به اليوم",
-    storyTitle: "شركة واحدة، خمسة أعمال",
+    storyTitle: "شركة واحدة، أربعة قطاعات",
     story: [
       { label: "2004", title: "التأسيس في مسقط", body: "تأسست شركة الدانوب للتجارة والخدمات الفنية ش.م.م في سلطنة عُمان." },
       {
@@ -195,7 +190,6 @@ const ar: typeof en = {
         title: "إدارة المرافق",
         body: "صيانة الأنظمة الكهربائية والميكانيكية والسباكة والتكييف، بما في ذلك عقود الصيانة السنوية للفلل والشقق في الموج مسقط.",
       },
-      { label: "FIX", title: "مستر فكس", body: "خدمات إصلاح وصيانة منزلية عند الطلب للمنازل والمكاتب." },
       { label: "HOME", title: "المنزل الذكي", body: "أنظمة المنزل والمكتب الذكي، من الأتمتة إلى الأمن." },
       { label: "RE", title: "العقارات", body: "وساطة عقارية مستندة إلى معرفة السوق المحلي وقوانينه وأنظمته." },
       {

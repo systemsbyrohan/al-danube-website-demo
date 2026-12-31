@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: "Al Danube Trading & Technical Services LLC | Muscat, Oman",
     description:
-      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage.",
+      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Smart Home, Real Estate and Food & Beverage.",
   },
   company: {
     name: "Al Danube",
@@ -28,12 +28,12 @@ const en = {
     tag: "Muscat, Sultanate of Oman · Since 2004",
     title: "Diverse Expertise.\nOne Trusted Partner.",
     intro:
-      "One Omani company with five businesses, led by Facilities Management: home repairs with Mr. Fix, smart home technology, Real Estate, and Food & Beverage.",
+      "One Omani company with four divisions, led by Facilities Management, alongside Smart Home, Real Estate and Food & Beverage.",
     primary: "Facilities Management",
     bannerLabel: "Our divisions and services",
     secondary: "Talk to us",
     stat1: { value: "2004", label: "Established in Muscat" },
-    stat2: { value: "5", label: "Business divisions" },
+    stat2: { value: "4", label: "Business divisions" },
     feature: {
       title: "Annual maintenance for villas and apartments",
       body: "Our Facilities Management team carries out yearly maintenance contracts at Al Mouj Muscat and other properties across Muscat.",
@@ -42,8 +42,8 @@ const en = {
   },
   about: {
     pill: "Who we are",
-    lead: "Al Danube brings together five businesses under one Omani company.",
-    rest: " Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
+    lead: "Al Danube brings together four divisions under one Omani company.",
+    rest: " Facilities Management, Smart Home, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
     button: "Our direction",
     note: "Operating in Oman and the UAE",
     cards: [
@@ -71,8 +71,8 @@ const en = {
   },
   divisions: {
     pill: "Our divisions",
-    title: "Five divisions.\nOne parent company.",
-    body: "Each division has its own specialists, services and customers. All five share the same standards and the same Al Danube name.",
+    title: "Four divisions.\nOne parent company.",
+    body: "Each division has its own specialists, services and customers. All four share the same standards and the same Al Danube name.",
     explore: "Explore division",
     otherPill: "More from Al Danube",
     otherTitle: "Our other divisions",
@@ -87,15 +87,6 @@ const en = {
         tags: ["Electrical", "Mechanical", "Plumbing", "HVAC"],
         body: "Planned and responsive maintenance that keeps villas, apartments and buildings working, including annual maintenance contracts.",
         image: "/images/fm-panel.jpg",
-        site: "",
-      },
-      {
-        slug: "mr-fix",
-        name: "Mr. Fix",
-        short: "Home repairs on call",
-        tags: ["Repairs", "Handyman", "Painting", "Fit-out"],
-        body: "Quick, reliable fixes for homes and offices: small repairs, installations, painting and touch-ups, handled by our own technicians.",
-        image: "/images/mf-drill.jpg",
         site: "",
       },
       {
@@ -176,7 +167,6 @@ const en = {
       type: "Enquiry about",
       types: {
         "facilities-management": "Facilities Management",
-        "mr-fix": "Mr. Fix",
         "smart-home": "Smart Home",
         "real-estate": "Real Estate",
         "food-beverage": "Food & Beverage",
@@ -186,7 +176,6 @@ const en = {
       subtypes: {
         "facilities-management": { amc: "Annual maintenance contract", repair: "One-off repair", quote: "Quotation" },
         "real-estate": { rent: "Rent", buy: "Buy", sell: "Sell", lease: "Lease out my property" },
-        "mr-fix": { repair: "Repair", install: "Installation", paint: "Painting" },
         "smart-home": { automation: "Home automation", cctv: "CCTV and security", locks: "Smart locks", network: "Wi-Fi and network" },
         "food-beverage": { booking: "Table booking", events: "Events and catering", partnership: "Partnership" },
       } as Record<string, Record<string, string>>,
@@ -204,7 +193,7 @@ const en = {
   },
   footer: {
     about:
-      "A Muscat-based company working across Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage since 2004.",
+      "A Muscat-based company working across Facilities Management, Smart Home, Real Estate and Food & Beverage since 2004.",
     company: "Company",
     divisions: "Divisions",
     contact: "Contact",
@@ -272,31 +261,6 @@ const en = {
         gallery: ["/images/fm-plumbing.jpg", "/images/fm-hvac.jpg"],
       },
       enquiry: "facilities-management",
-    },
-    "mr-fix": {
-      title: "Mr. Fix",
-      word: "MR. FIX",
-      intro: "On-call repairs and handyman services for homes and offices across Muscat.",
-      hero: "/images/mf-ladder.jpg",
-      overviewLead: "Small jobs, done properly.",
-      overviewRest:
-        " Mr. Fix is Al Danube's repair service for the everyday problems in a home or office, from a dripping tap to a door that will not close.",
-      overviewImage: "/images/mf-drill.jpg",
-      servicesTitle: "What Mr. Fix can do",
-      services: [
-        { icon: "wrench", title: "General repairs", points: ["Doors, locks, hinges and handles", "Furniture assembly and fixing"] },
-        { icon: "drop", title: "Plumbing fixes", points: ["Leaking taps and pipes", "Blocked drains and toilets"] },
-        { icon: "bolt", title: "Electrical fixes", points: ["Lights, switches and sockets", "Fans and small appliances"] },
-        { icon: "spark", title: "Painting and touch-ups", points: ["Wall painting and patching", "Before and after moving in"] },
-      ],
-      highlight: {
-        pill: "How it works",
-        title: "Call, book, fixed",
-        body: "Tell us what needs fixing, choose a time that suits you, and a Mr. Fix technician comes to you. Service details and prices are being finalised.",
-        image: "/images/mf-tools.jpg",
-        gallery: ["/images/mf-paint.jpg", "/images/fm-plumbing.jpg"],
-      },
-      enquiry: "mr-fix",
     },
     "smart-home": {
       title: "Smart Home",

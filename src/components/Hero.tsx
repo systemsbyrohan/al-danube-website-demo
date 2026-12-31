@@ -49,7 +49,7 @@ export default function Hero({ lang, dict }: { lang: Locale; dict: Dict }) {
 
           {/* All divisions and their services, in one fixed strip */}
           <nav aria-label={h.bannerLabel} className="rise rise-4 glass-dark mt-8 rounded-3xl p-2">
-            <ul className="flex snap-x snap-mandatory gap-1 overflow-x-auto lg:grid lg:grid-cols-5 lg:overflow-visible">
+            <ul className="flex snap-x snap-mandatory gap-1 overflow-x-auto lg:grid lg:grid-cols-4 lg:overflow-visible">
               {dict.divisions.items.map((d, i) => {
                 const page = dict.pages[d.slug as DivisionSlug];
                 const featured = i === 0;

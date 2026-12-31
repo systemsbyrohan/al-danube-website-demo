@@ -137,13 +137,16 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
                   rel="noopener"
                   className="group overflow-hidden rounded-3xl bg-white text-ink"
                 >
-                  <div className="relative aspect-[7/10] overflow-hidden border-b border-ink/10 bg-sand">
-                    <Image src={`/iso/${c.file}.jpg`} alt={`${c.code} certificate`} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
-                  </div>
-                  <div className="p-5">
-                    <p className="font-semibold" dir="ltr">{c.code}</p>
+                  <div className="flex h-full flex-col p-6">
+                    <div className="grid h-20 w-20 place-items-center rounded-full border-2 border-brand text-center leading-none text-brand" dir="ltr">
+                      <span>
+                        <span className="block text-[11px] font-bold tracking-[0.2em]">ISO</span>
+                        <span className="mt-1 block text-lg font-semibold">{c.code.split(" ")[1].split(":")[0]}</span>
+                      </span>
+                    </div>
+                    <p className="mt-8 font-semibold" dir="ltr">{c.code}</p>
                     <p className="mt-1 text-sm text-muted">{c.name}</p>
-                    <p className="mt-4 text-sm font-semibold text-brand">{a.isoView} ↗</p>
+                    <p className="mt-auto pt-8 text-sm font-semibold text-brand">{a.isoView} ↗</p>
                   </div>
                 </a>
               ))}
