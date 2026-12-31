@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Direction from "@/components/Direction";
 import Enquiry from "@/components/Enquiry";
 import Footer from "@/components/Footer";
+import IsoSeal from "@/components/IsoSeal";
 import { Pill } from "@/components/ui";
 import { getDictionary, getExtra, hasLocale } from "@/content";
 import { pageMeta } from "@/lib/meta";
@@ -122,35 +123,48 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       </section>
 
       {/* ISO certificates */}
-      <section id="iso" className="scroll-mt-28 px-2 pt-20 md:px-3 md:pt-28">
-        <div className="rounded-[var(--radius-panel)] bg-navy-900 px-5 py-16 text-white md:px-8 md:py-24">
-          <div className="mx-auto max-w-7xl">
-            <Pill tone="dark">{a.isoPill}</Pill>
-            <h2 className="mt-6 text-4xl font-medium tracking-tight md:text-5xl">{a.isoTitle}</h2>
-            <p className="mt-4 max-w-xl text-white/65">{a.isoBody}</p>
-            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {a.iso.map((c) => (
-                <a
-                  key={c.code}
-                  href={`${base}/iso/${c.file}.pdf`}
-                  target="_blank"
-                  rel="noopener"
-                  className="group overflow-hidden rounded-3xl bg-white text-ink"
-                >
-                  <div className="flex h-full flex-col p-6">
-                    <div className="grid h-20 w-20 place-items-center rounded-full border-2 border-brand text-center leading-none text-brand" dir="ltr">
-                      <span>
-                        <span className="block text-[11px] font-bold tracking-[0.2em]">ISO</span>
-                        <span className="mt-1 block text-lg font-semibold">{c.code.split(" ")[1].split(":")[0]}</span>
-                      </span>
-                    </div>
-                    <p className="mt-8 font-semibold" dir="ltr">{c.code}</p>
+      <section id="iso" className="mx-auto max-w-7xl scroll-mt-28 px-5 pt-20 md:px-8 md:pt-28">
+        <div className="border-t border-ink/10 pt-16">
+          <Pill>{a.isoPill}</Pill>
+          <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.isoTitle}</h2>
+          <p className="mt-4 max-w-xl text-muted">{a.isoBody}</p>
+          <div className="mt-12 grid gap-3 lg:grid-cols-2">
+            {a.iso.map((c) => (
+              <a
+                key={c.code}
+                href={`${base}/iso/${c.file}.pdf`}
+                target="_blank"
+                rel="noopener"
+                className="group rounded-3xl bg-white p-6 ring-1 ring-ink/5 transition-shadow hover:shadow-lg hover:shadow-navy/5 md:p-8"
+              >
+                <div className="flex items-center gap-6">
+                  <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} />
+                  <div className="min-w-0">
+                    <p className="text-xl font-semibold text-ink/80" dir="ltr">
+                      {c.code} {a.isoCertified}
+                    </p>
                     <p className="mt-1 text-sm text-muted">{c.name}</p>
-                    <p className="mt-auto pt-8 text-sm font-semibold text-brand">{a.isoView} ↗</p>
+                    <p className="mt-2 text-sm text-muted">
+                      {a.isoNo} <span dir="ltr" className="font-medium text-ink/70">{c.no}</span>
+                    </p>
                   </div>
-                </a>
-              ))}
-            </div>
+                </div>
+                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink/10 pt-5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{a.isoVerify}</span>
+                  {c.verify.map((l) => (
+                    <Image
+                      key={l}
+                      src={`/iso/logo-${l}.png`}
+                      alt={l.toUpperCase()}
+                      width={120}
+                      height={60}
+                      className="h-11 w-auto opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
+                    />
+                  ))}
+                  <span className="ms-auto text-sm font-semibold text-brand">{a.isoView} ↗</span>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
