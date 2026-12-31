@@ -15,6 +15,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">) {
   return pageMeta(lang, "about", a.title, a.intro);
 }
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
@@ -68,34 +70,84 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         </div>
       </section>
 
-      <div className="py-20 md:py-28">
+      {/* Philosophy: the founder */}
+      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-10 border-t border-ink/10 pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <Pill>{a.peoplePill}</Pill>
+            <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.peopleTitle}</h2>
+            <div className="mt-10 border-s-2 border-brand ps-5">
+              <p className="text-2xl font-medium text-ink">{a.ownerName}</p>
+              <p className="mt-1 text-sm font-medium text-brand">{a.ownerRole}</p>
+            </div>
+          </div>
+          <div className="text-[17px] leading-relaxed text-muted">
+            <p className="text-xl leading-relaxed text-ink md:text-2xl md:leading-snug">{a.ownerBio}</p>
+            {a.founderParas.map((t) => (
+              <p key={t} className="mt-8">{t}</p>
+            ))}
+            <ul className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
+              {a.founderSectors.map((t, i) => (
+                <li key={t} className="flex gap-5 py-3.5 text-ink">
+                  <span className="w-6 text-sm tabular-nums text-brand">0{i + 1}</span>
+                  {t}
+                </li>
+              ))}
+            </ul>
+            <h3 className="mt-12 text-2xl font-medium tracking-tight text-ink">{a.growthTitle}</h3>
+            {a.growthParas.map((t) => (
+              <p key={t} className="mt-4">{t}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <div className="pb-20 md:pb-28">
         <Direction dict={dict} />
       </div>
 
+      {/* Core business values */}
       <section className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="grid gap-10 border-t border-ink/10 pt-16 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
-          <div>
-            <Pill>{a.peoplePill}</Pill>
-            <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.peopleTitle}</h2>
-          </div>
-          <div>
-            <div className="grid gap-6 rounded-3xl bg-white p-6 sm:grid-cols-[9rem_1fr] md:p-8">
-              <div className="grid aspect-square w-36 place-items-center rounded-2xl bg-sand text-ink/25">
-                <svg viewBox="0 0 24 24" className="h-16 w-16" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true">
-                  <circle cx="12" cy="8" r="4" />
-                  <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-2xl font-medium text-ink">{a.ownerName}</p>
-                <p className="mt-1 text-sm font-medium text-brand">{a.ownerRole}</p>
-                <p className="mt-4 leading-relaxed text-muted">{a.ownerBio}</p>
-              </div>
+        <Pill>{a.valuesPill}</Pill>
+        <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.valuesTitle}</h2>
+        <ol className="mt-12 grid border-t border-ink/10 md:grid-cols-2 lg:grid-cols-4">
+          {a.values.map((v, i) => (
+            <li key={v.title} className="border-b border-ink/10 py-8 md:pe-8 lg:border-b-0 lg:border-e lg:px-6 lg:first:ps-0 lg:last:border-e-0">
+              <span className="text-sm font-medium tabular-nums text-brand">0{i + 1}</span>
+              <h3 className="mt-4 text-xl font-medium text-ink">{v.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">{v.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ISO certificates */}
+      <section id="iso" className="scroll-mt-28 px-2 pt-20 md:px-3 md:pt-28">
+        <div className="rounded-[var(--radius-panel)] bg-navy-900 px-5 py-16 text-white md:px-8 md:py-24">
+          <div className="mx-auto max-w-7xl">
+            <Pill tone="dark">{a.isoPill}</Pill>
+            <h2 className="mt-6 text-4xl font-medium tracking-tight md:text-5xl">{a.isoTitle}</h2>
+            <p className="mt-4 max-w-xl text-white/65">{a.isoBody}</p>
+            <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {a.iso.map((c) => (
+                <a
+                  key={c.code}
+                  href={`${base}/iso/${c.file}.pdf`}
+                  target="_blank"
+                  rel="noopener"
+                  className="group overflow-hidden rounded-3xl bg-white text-ink"
+                >
+                  <div className="relative aspect-[7/10] overflow-hidden border-b border-ink/10 bg-sand">
+                    <Image src={`/iso/${c.file}.jpg`} alt={`${c.code} certificate`} fill sizes="(min-width:1024px) 22vw, 45vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                  </div>
+                  <div className="p-5">
+                    <p className="font-semibold" dir="ltr">{c.code}</p>
+                    <p className="mt-1 text-sm text-muted">{c.name}</p>
+                    <p className="mt-4 text-sm font-semibold text-brand">{a.isoView} ↗</p>
+                  </div>
+                </a>
+              ))}
             </div>
-            <p className="mt-6 text-muted">{a.peopleBody}</p>
-            <p className="mt-4 inline-block rounded-full border border-dashed border-ink/25 px-4 py-2 text-xs font-medium text-ink/70">
-              {a.peopleNote}
-            </p>
           </div>
         </div>
       </section>

@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: "Al Danube Trading & Technical Services LLC | Muscat, Oman",
     description:
-      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage.",
+      "Al Danube is a Muscat-based company established in 2004, working across Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage.",
   },
   company: {
     name: "Al Danube",
@@ -28,7 +28,7 @@ const en = {
     tag: "Muscat, Sultanate of Oman · Since 2004",
     title: "Diverse Expertise.\nOne Trusted Partner.",
     intro:
-      "One Omani company with five businesses, led by Facilities Management: home repairs with Mr. Fix, smart home technology with Danube Tech, Real Estate, and Food & Beverage.",
+      "One Omani company with five businesses, led by Facilities Management: home repairs with Mr. Fix, smart home technology, Real Estate, and Food & Beverage.",
     primary: "Facilities Management",
     bannerLabel: "Our divisions and services",
     secondary: "Talk to us",
@@ -43,7 +43,7 @@ const en = {
   about: {
     pill: "Who we are",
     lead: "Al Danube brings together five businesses under one Omani company.",
-    rest: " Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
+    rest: " Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage each focus on their own customers and services, backed by one management team.",
     button: "Our direction",
     note: "Operating in Oman and the UAE",
     cards: [
@@ -99,11 +99,11 @@ const en = {
         site: "",
       },
       {
-        slug: "danube-tech",
-        name: "Danube Tech",
+        slug: "smart-home",
+        name: "Smart Home",
         short: "Smart home technology",
         tags: ["Automation", "Smart lighting", "CCTV", "Smart locks"],
-        body: "Al Danube Technology brings homes and offices online: home automation, smart lighting, security cameras, smart locks and networks.",
+        body: "Our Smart Home division brings homes and offices online: home automation, smart lighting, security cameras, smart locks and networks.",
         image: "/images/dt-phone.jpg",
         site: "",
       },
@@ -123,7 +123,7 @@ const en = {
         tags: ["Lebanese", "Arabic", "Mediterranean"],
         body: "Our F&B division runs the On The Wood restaurants in Oman and in Ajman, UAE, serving Lebanese, Arabic and Mediterranean food.",
         image: "/images/fb-grill.jpg",
-        site: "",
+        site: "https://oman.onthewood.com/en/about-us",
       },
     ],
   },
@@ -145,10 +145,10 @@ const en = {
     pill: "Our direction",
     title: "What guides our work",
     visionLabel: "Our vision",
-    vision: "To provide quality services that meet and exceed the expectations of our customers.",
+    vision: "To be the first choice for organizations seeking unmatched quality, reliability, and results.",
     missionLabel: "Our mission",
     mission:
-      "To build long-term relationships with our customers and clients, and to provide exceptional customer service by pursuing business through innovation and advanced technology.",
+      "To build long-term, sustainable relationships with our clients and stakeholders by delivering exceptional, innovative, and cost-effective solutions powered by advanced technology and a highly skilled workforce.",
   },
   enquiry: {
     pill: "Business enquiries",
@@ -177,7 +177,7 @@ const en = {
       types: {
         "facilities-management": "Facilities Management",
         "mr-fix": "Mr. Fix",
-        "danube-tech": "Danube Tech",
+        "smart-home": "Smart Home",
         "real-estate": "Real Estate",
         "food-beverage": "Food & Beverage",
         general: "General enquiry",
@@ -187,7 +187,7 @@ const en = {
         "facilities-management": { amc: "Annual maintenance contract", repair: "One-off repair", quote: "Quotation" },
         "real-estate": { rent: "Rent", buy: "Buy", sell: "Sell", lease: "Lease out my property" },
         "mr-fix": { repair: "Repair", install: "Installation", paint: "Painting" },
-        "danube-tech": { automation: "Home automation", cctv: "CCTV and security", locks: "Smart locks", network: "Wi-Fi and network" },
+        "smart-home": { automation: "Home automation", cctv: "CCTV and security", locks: "Smart locks", network: "Wi-Fi and network" },
         "food-beverage": { booking: "Table booking", events: "Events and catering", partnership: "Partnership" },
       } as Record<string, Record<string, string>>,
       message: "Your message",
@@ -204,7 +204,7 @@ const en = {
   },
   footer: {
     about:
-      "A Muscat-based company working across Facilities Management, Mr. Fix, Danube Tech, Real Estate and Food & Beverage since 2004.",
+      "A Muscat-based company working across Facilities Management, Mr. Fix, Smart Home, Real Estate and Food & Beverage since 2004.",
     company: "Company",
     divisions: "Divisions",
     contact: "Contact",
@@ -298,14 +298,14 @@ const en = {
       },
       enquiry: "mr-fix",
     },
-    "danube-tech": {
-      title: "Danube Tech",
-      word: "DANUBE TECH",
-      intro: "Al Danube Technology: smart home and smart office systems, designed, installed and supported.",
+    "smart-home": {
+      title: "Smart Home",
+      word: "SMART HOME",
+      intro: "Smart home and smart office systems, designed, installed and supported.",
       hero: "/images/dt-house.jpg",
       overviewLead: "A home that looks after itself.",
       overviewRest:
-        " Danube Tech designs and installs smart systems for villas, apartments and offices, so lighting, security and climate can be controlled from one app.",
+        " Our Smart Home team designs and installs smart systems for villas, apartments and offices, so lighting, security and climate can be controlled from one app.",
       overviewImage: "/images/dt-switch.jpg",
       servicesTitle: "What we install",
       services: [
@@ -317,11 +317,11 @@ const en = {
       highlight: {
         pill: "From design to support",
         title: "One team from start to finish",
-        body: "We survey the property, recommend the right system, install it and stay on hand for support. Brands and packages will be confirmed by the Danube Tech team.",
+        body: "We survey the property, recommend the right system, install it and stay on hand for support. Brands and packages will be confirmed by the Smart Home team.",
         image: "/images/dt-phone.jpg",
         gallery: ["/images/dt-cctv.jpg", "/images/dt-switch.jpg"],
       },
-      enquiry: "danube-tech",
+      enquiry: "smart-home",
     },
     "real-estate": {
       title: "Real Estate",

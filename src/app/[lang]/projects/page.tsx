@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import PageHero from "@/components/PageHero";
 import Enquiry from "@/components/Enquiry";
 import Footer from "@/components/Footer";
+import { Pill } from "@/components/ui";
 import { getDictionary, getExtra, hasLocale } from "@/content";
 import { pageMeta } from "@/lib/meta";
 
@@ -57,7 +58,49 @@ export default async function ProjectsPage({ params }: PageProps<"/[lang]/projec
           ))}
         </div>
 
-        <div className="mt-3 rounded-3xl border border-dashed border-ink/20 p-8 text-center md:p-10">
+        {/* Our brands */}
+        <div className="mt-24 border-t border-ink/10 pt-16">
+          <Pill>{p.brandsPill}</Pill>
+          <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{p.brandsTitle}</h2>
+          <div className="mt-10 grid gap-3 md:grid-cols-3">
+            {p.brands.map((b) => {
+              const inner = (
+                <>
+                  <div className="relative grid h-44 place-items-center border-b border-ink/10 bg-white p-8">
+                    <Image src={b.logo} alt={b.name} fill sizes="(min-width:768px) 30vw, 90vw" className="object-contain p-8" />
+                  </div>
+                  <div className="p-6">
+                    <p className="text-lg font-medium text-ink">{b.name}</p>
+                    <p className="mt-1 text-sm text-muted">{b.body}</p>
+                  </div>
+                </>
+              );
+              return b.href ? (
+                <a key={b.name} href={b.href} target="_blank" rel="noopener" className="overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5 transition-shadow hover:shadow-lg hover:shadow-navy/5">
+                  {inner}
+                </a>
+              ) : (
+                <div key={b.name} className="overflow-hidden rounded-3xl bg-white ring-1 ring-ink/5">{inner}</div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Gallery studio */}
+        <div className="mt-24 border-t border-ink/10 pt-16">
+          <Pill>{p.galleryPill}</Pill>
+          <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{p.galleryTitle}</h2>
+          <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
+            {p.gallery.map((src, i) => (
+              <div key={src} className={`relative overflow-hidden rounded-3xl ${i === 0 ? "col-span-2 row-span-2 aspect-square md:aspect-auto" : "aspect-[4/3]"}`}>
+                <Image src={src} alt="" fill sizes="(min-width:768px) 33vw, 50vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-muted">{p.galleryNote}</p>
+        </div>
+
+        <div className="mt-12 rounded-3xl border border-dashed border-ink/20 p-8 text-center md:p-10">
           <h2 className="text-xl font-medium text-ink">{p.pendingTitle}</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm text-muted">{p.pendingBody}</p>
         </div>

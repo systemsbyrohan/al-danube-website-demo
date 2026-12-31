@@ -68,6 +68,35 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </div>
       </section>
 
+      {/* Office map */}
+      <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
+        <div className="grid gap-10 border-t border-ink/10 pt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <Pill>{c.mapPill}</Pill>
+            <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{c.mapTitle}</h2>
+            <p className="mt-5 whitespace-pre-line text-muted">{dict.enquiry.address}</p>
+            <p className="mt-2 text-muted">{dict.enquiry.hours}</p>
+            <a
+              href={`mailto:${dict.enquiry.email}`}
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand"
+            >
+              <Icon name="mail" className="h-4 w-4" />
+              {c.emailCta}
+            </a>
+            <p className="mt-3 text-sm text-muted">{dict.enquiry.email}</p>
+          </div>
+          <div className="relative min-h-[360px] overflow-hidden rounded-3xl bg-sand ring-1 ring-ink/10">
+            <iframe
+              title={c.mapTitle}
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&z=13&output=embed`}
+              className="absolute inset-0 h-full w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
       <Footer lang={lang} dict={dict} />
     </main>
   );
