@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
 import IsoSeal from "./IsoSeal";
 
@@ -36,19 +35,18 @@ export default function IsoCards({ certs, labels, base }: { certs: Cert[]; label
               0{i + 1}.
             </span>
 
-            {/* Certificate image on the open card */}
+            {/* Large seal on the open card */}
             <div
-              className={`relative -mx-3 -mt-3 hidden overflow-hidden rounded-2xl bg-sand ring-1 ring-ink/5 transition-all duration-500 ${
-                open ? "lg:block lg:h-[44%]" : "lg:h-0"
+              className={`-mx-3 -mt-3 hidden place-items-center rounded-2xl bg-sand transition-all duration-500 ${
+                open ? "lg:grid lg:h-[46%]" : ""
               }`}
             >
-              <Image src={`/iso/${c.file}.jpg`} alt={`${c.code} certificate`} fill sizes="35vw" className="object-cover object-top" />
+              <IsoSeal code={c.code} ring={c.ring} id={`ring-lg-${c.file}`} className="h-40 w-40" />
             </div>
 
-            <div className={open ? "lg:mt-6" : "mt-auto"}>
-              <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} className={open ? "h-20 w-20" : "h-16 w-16"} />
+            <div className={open ? "lg:mt-8" : "mt-auto"}>
               <p
-                className={`mt-4 text-ink transition-all duration-300 ${
+                className={`text-ink transition-all duration-300 ${
                   open ? "text-xl font-semibold lg:text-4xl lg:font-medium lg:leading-tight lg:tracking-tight" : "text-base font-semibold"
                 }`}
                 dir="ltr"
