@@ -4,7 +4,7 @@ import PageHero from "@/components/PageHero";
 import Direction from "@/components/Direction";
 import Enquiry from "@/components/Enquiry";
 import Footer from "@/components/Footer";
-import IsoSeal from "@/components/IsoSeal";
+import IsoCards from "@/components/IsoCards";
 import { Pill } from "@/components/ui";
 import { getDictionary, getExtra, hasLocale } from "@/content";
 import { pageMeta } from "@/lib/meta";
@@ -128,27 +128,9 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           <Pill>{a.isoPill}</Pill>
           <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.isoTitle}</h2>
           <p className="mt-4 max-w-xl text-muted">{a.isoBody}</p>
-          <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
-            {a.iso.map((c) => (
-              <a
-                key={c.code}
-                href={`${base}/iso/${c.file}.pdf`}
-                target="_blank"
-                rel="noopener"
-                className="group flex w-[72%] shrink-0 snap-start flex-col items-center rounded-3xl bg-white p-6 text-center ring-1 ring-ink/5 transition-shadow hover:shadow-lg hover:shadow-navy/5 sm:w-[44%] lg:w-auto"
-              >
-                <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} />
-                <p className="mt-5 font-semibold text-ink/80" dir="ltr">{c.code}</p>
-                <p className="mt-1 text-sm text-muted">{c.name}</p>
-                <p className="mt-3 text-xs text-muted">
-                  {a.isoNo} <span dir="ltr" className="font-medium text-ink/70">{c.no}</span>
-                </p>
-                <span className="mt-5 text-sm font-semibold text-brand">{a.isoView} ↗</span>
-              </a>
-            ))}
-          </div>
+          <IsoCards certs={a.iso} labels={{ isoNo: a.isoNo, isoView: a.isoView }} base={base} />
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6">
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6 lg:mt-14">
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{a.isoVerify}</span>
             {[...new Set(a.iso.flatMap((c) => c.verify))].map((l) => (
               <Image

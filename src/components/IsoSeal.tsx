@@ -1,8 +1,8 @@
 // Round ISO seal: standard number in the middle, its name around the ring.
-export default function IsoSeal({ code, ring, id }: { code: string; ring: string; id: string }) {
+export default function IsoSeal({ code, ring, id, className = "h-24 w-24" }: { code: string; ring: string; id: string; className?: string }) {
   const [, num, year] = code.match(/ISO (\d+):(\d+)/) ?? [];
   return (
-    <svg viewBox="0 0 120 120" className="h-24 w-24 shrink-0 text-ink/55" aria-hidden="true">
+    <svg viewBox="0 0 120 120" className={`shrink-0 text-ink/55 ${className}`} aria-hidden="true">
       <defs>
         <path id={id} d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" />
       </defs>
