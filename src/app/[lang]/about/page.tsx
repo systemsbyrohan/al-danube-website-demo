@@ -81,6 +81,15 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
               <p className="text-2xl font-medium text-ink">{a.ownerName}</p>
               <p className="mt-1 text-sm font-medium text-brand">{a.ownerRole}</p>
             </div>
+            <div className="relative mt-10 aspect-[9/8] overflow-hidden rounded-3xl bg-sand">
+              <Image
+                src="/images/founder.jpg"
+                alt={a.ownerName}
+                fill
+                sizes="(min-width:1024px) 35vw, 100vw"
+                className="object-cover object-[50%_30%]"
+              />
+            </div>
           </div>
           <div className="text-[17px] leading-relaxed text-muted">
             <p className="text-xl leading-relaxed text-ink md:text-2xl md:leading-snug">{a.ownerBio}</p>
