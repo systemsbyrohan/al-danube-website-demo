@@ -128,42 +128,37 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
           <Pill>{a.isoPill}</Pill>
           <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.isoTitle}</h2>
           <p className="mt-4 max-w-xl text-muted">{a.isoBody}</p>
-          <div className="mt-12 grid gap-3 lg:grid-cols-2">
+          <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8 lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
             {a.iso.map((c) => (
               <a
                 key={c.code}
                 href={`${base}/iso/${c.file}.pdf`}
                 target="_blank"
                 rel="noopener"
-                className="group rounded-3xl bg-white p-6 ring-1 ring-ink/5 transition-shadow hover:shadow-lg hover:shadow-navy/5 md:p-8"
+                className="group flex w-[72%] shrink-0 snap-start flex-col items-center rounded-3xl bg-white p-6 text-center ring-1 ring-ink/5 transition-shadow hover:shadow-lg hover:shadow-navy/5 sm:w-[44%] lg:w-auto"
               >
-                <div className="flex items-center gap-6">
-                  <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} />
-                  <div className="min-w-0">
-                    <p className="text-xl font-semibold text-ink/80" dir="ltr">
-                      {c.code} {a.isoCertified}
-                    </p>
-                    <p className="mt-1 text-sm text-muted">{c.name}</p>
-                    <p className="mt-2 text-sm text-muted">
-                      {a.isoNo} <span dir="ltr" className="font-medium text-ink/70">{c.no}</span>
-                    </p>
-                  </div>
-                </div>
-                <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-ink/10 pt-5">
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{a.isoVerify}</span>
-                  {c.verify.map((l) => (
-                    <Image
-                      key={l}
-                      src={`/iso/logo-${l}.png`}
-                      alt={l.toUpperCase()}
-                      width={120}
-                      height={60}
-                      className="h-11 w-auto opacity-60 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0"
-                    />
-                  ))}
-                  <span className="ms-auto text-sm font-semibold text-brand">{a.isoView} ↗</span>
-                </div>
+                <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} />
+                <p className="mt-5 font-semibold text-ink/80" dir="ltr">{c.code}</p>
+                <p className="mt-1 text-sm text-muted">{c.name}</p>
+                <p className="mt-3 text-xs text-muted">
+                  {a.isoNo} <span dir="ltr" className="font-medium text-ink/70">{c.no}</span>
+                </p>
+                <span className="mt-5 text-sm font-semibold text-brand">{a.isoView} ↗</span>
               </a>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">{a.isoVerify}</span>
+            {[...new Set(a.iso.flatMap((c) => c.verify))].map((l) => (
+              <Image
+                key={l}
+                src={`/iso/logo-${l}.png`}
+                alt={l.toUpperCase()}
+                width={120}
+                height={60}
+                className="h-11 w-auto opacity-60 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+              />
             ))}
           </div>
         </div>
