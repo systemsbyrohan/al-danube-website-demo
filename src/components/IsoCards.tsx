@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import IsoSeal from "./IsoSeal";
 
 type Cert = { code: string; name: string; ring: string; file: string; no: string };
@@ -10,7 +11,7 @@ type Labels = { isoNo: string; isoView: string };
 export default function IsoCards({ certs, labels, base }: { certs: Cert[]; labels: Labels; base: string }) {
   const [active, setActive] = useState(0);
   return (
-    <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8 lg:mx-0 lg:h-[440px] lg:overflow-visible lg:px-0 lg:pb-0">
+    <div className="-mx-5 mt-12 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-4 md:-mx-8 md:px-8 lg:mx-0 lg:h-[500px] lg:overflow-visible lg:px-0 lg:pb-0">
       {certs.map((c, i) => {
         const open = i === active;
         return (
@@ -34,22 +35,22 @@ export default function IsoCards({ certs, labels, base }: { certs: Cert[]; label
               0{i + 1}.
             </span>
 
-            {/* Large seal, shown when open */}
+            {/* Certificate image, shown when open */}
             <div
-              className={`pointer-events-none absolute inset-x-6 top-6 hidden justify-center transition-opacity duration-500 lg:flex ${
+              className={`pointer-events-none absolute inset-x-3 top-3 hidden h-[58%] overflow-hidden rounded-2xl bg-sand ring-1 ring-ink/5 transition-opacity duration-500 lg:block ${
                 open ? "opacity-100" : "opacity-0"
               }`}
             >
-              <IsoSeal code={c.code} ring={c.ring} id={`ring-lg-${c.file}`} className="mt-6 h-44 w-44" />
+              <Image src={`/iso/${c.file}.jpg`} alt={`${c.code} certificate`} fill sizes="35vw" className="object-cover object-top" />
             </div>
 
             <div className="mt-auto">
-              <div className={`mb-4 ${open ? "lg:hidden" : ""}`}>
-                <IsoSeal code={c.code} ring={c.ring} id={`ring-sm-${c.file}`} className="h-12 w-12" />
+              <div className="flex items-center gap-3">
+                <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} className={open ? "h-14 w-14" : "h-12 w-12"} />
+                <p className={`font-semibold text-ink transition-all duration-300 ${open ? "lg:text-2xl lg:font-medium lg:tracking-tight" : "text-base"}`} dir="ltr">
+                  {c.code}
+                </p>
               </div>
-              <p className={`font-semibold text-ink transition-all duration-300 ${open ? "lg:text-3xl lg:font-medium lg:tracking-tight" : "text-base"}`} dir="ltr">
-                {c.code}
-              </p>
               <p className="mt-1 text-sm text-muted">{c.name}</p>
               <div className={`overflow-hidden transition-all duration-500 ${open ? "lg:max-h-40 lg:opacity-100" : "lg:max-h-0 lg:opacity-0"}`}>
                 <p className="mt-4 text-sm text-muted">
