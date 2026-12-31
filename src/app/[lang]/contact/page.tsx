@@ -6,7 +6,7 @@ import Enquiry from "@/components/Enquiry";
 import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import { Pill } from "@/components/ui";
-import { getDictionary, getExtra, hasLocale } from "@/content";
+import { externalProps, getDictionary, getExtra, hasLocale } from "@/content";
 import { pageMeta } from "@/lib/meta";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">) {
@@ -43,7 +43,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{c.routesTitle}</h2>
         <div className="mt-10 grid gap-3 md:grid-cols-3">
           {dict.divisions.items.map((d) => (
-            <Link key={d.slug} href={`/${lang}/${d.slug}#contact`} className="group overflow-hidden rounded-3xl bg-white">
+            <Link key={d.slug} href={d.site || `/${lang}/${d.slug}#contact`} {...externalProps(d)} className="group overflow-hidden rounded-3xl bg-white">
               <div className="relative aspect-[16/10] overflow-hidden">
                 <Image
                   src={d.image}
