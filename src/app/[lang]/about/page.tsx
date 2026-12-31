@@ -125,9 +125,21 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       {/* ISO certificates */}
       <section id="iso" className="mx-auto max-w-7xl scroll-mt-28 px-5 pt-20 md:px-8 md:pt-28">
         <div className="border-t border-ink/10 pt-16">
-          <Pill>{a.isoPill}</Pill>
-          <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-5xl">{a.isoTitle}</h2>
-          <p className="mt-4 max-w-xl text-muted">{a.isoBody}</p>
+          <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+            <div>
+              <Pill>{a.isoPill}</Pill>
+              <h2 className="mt-6 text-4xl font-medium tracking-tight text-ink md:text-6xl">{a.isoTitle}</h2>
+            </div>
+            <div className="lg:pb-2">
+              <p className="max-w-md text-muted">{a.isoBody}</p>
+              <a
+                href={`${base}/${lang}/contact/`}
+                className="mt-5 inline-block rounded-full bg-navy px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand"
+              >
+                {dict.nav.cta}
+              </a>
+            </div>
+          </div>
           <IsoCards certs={a.iso} labels={{ isoNo: a.isoNo, isoView: a.isoView }} base={base} />
 
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6 lg:mt-14">
