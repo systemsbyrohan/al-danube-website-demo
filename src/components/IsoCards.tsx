@@ -45,6 +45,7 @@ export default function IsoCards({ certs, labels, base }: { certs: Cert[]; label
             </div>
 
             <div className={open ? "lg:mt-8" : "mt-auto"}>
+              <IsoSeal code={c.code} ring={c.ring} id={`ring-${c.file}`} className={`mb-4 h-14 w-14 ${open ? "lg:hidden" : ""}`} />
               <p
                 className={`text-ink transition-all duration-300 ${
                   open ? "text-xl font-semibold lg:text-4xl lg:font-medium lg:leading-tight lg:tracking-tight" : "text-base font-semibold"
